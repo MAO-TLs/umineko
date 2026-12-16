@@ -100,14 +100,14 @@ function controls() {
   const fragment = document.createDocumentFragment();
   for (const key of EDITIONS[state.script].comparisons) {
     const label = COMPARISONS[key].label;
-    const toggle = checkbox('Display ' + label + ' for comparison', selected.includes(key), checked => {
+    const toggle = checkbox('Compare with ' + label, selected.includes(key), checked => {
       const set = new Set(selected); checked ? set.add(key) : set.delete(key);
       navigate({ compare: set.size === 2 ? 'both' : [...set][0] || 'none', errors: state.errors.filter(k => set.has(k)) }, { ref: reference() });
     });
     toggle.append(el('small', '', key === 'mangagamer' ? 'MangaGamer-based UP adaptation' : key === 'witch-hunt' ? 'Original PC fan patch · no native name tags' : 'Umineko Project English')); fragment.append(toggle);
     if (selected.includes(key)) {
       const row = el('div', 'comparison-errors-row');
-      row.append(checkbox('Display ' + label + ' audit notes', state.errors.includes(key), checked => {
+      row.append(checkbox('Show errors for ' + label, state.errors.includes(key), checked => {
         const set = new Set(state.errors); checked ? set.add(key) : set.delete(key);
         navigate({ errors: [...set] }, { ref: reference() });
       }, 'comparison-toggle comparison-toggle-errors'), el('small', 'comparison-errors-status', 'Red: translation findings · Yellow: PC material'));

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./reader.css?v=audit-20261014-1" />
   <script type="module" src="./reader.mjs?v=recurrence-20261104"></script>
   <link rel="stylesheet" href="../wordmark.css?v=20261030" />
+  <link rel="stylesheet" href="../publication-v2.css" />
 </head>
 <body>
   <a class="skip-link" href="#reader">Skip to reader</a>
@@ -31,18 +32,18 @@
         </div>
       </nav>
       <div class="reader-intro shell">
-        <p class="eyebrow">Script version v1.0.1</p>
+        <p class="eyebrow">Umineko no Naku Koro ni · Script version v1.0.1</p>
         <h1>Script browser</h1>
-        <p>Search 49,115 PC passages or 49,553 PS3 passages across 163 scripts beside the MAO English translation. Compare the PC script with Witch Hunt, or the PS3 script with Umineko Project and MangaGamer.</p>
+        <label class="reader-help"><input type="checkbox" aria-controls="reader-guide" />Reader help</label><p id="reader-guide">Search 49,115 PC passages or 49,553 PS3 passages across 163 scripts beside the MAO English translation. Compare the PC script with Witch Hunt, or the PS3 script with Umineko Project and MangaGamer.</p>
       </div>
     </header>
     <div class="reader-shell shell compact" id="reader">
       <div id="reader-controls" class="reader-controls-anchor" aria-hidden="true"></div>
       <div class="reader-controls">
+        <fieldset class="search-scope"><legend>Edition</legend><div class="scope-options"><label><input type="radio" name="edition" value="pc" checked /><span>PC</span></label><label><input type="radio" name="edition" value="ps3" /><span>PS3</span></label></div></fieldset>
         <div class="control"><label for="episode">Section</label><select id="episode" disabled></select></div>
         <div class="control"><label for="scene">Scene</label><div class="script-picker"><button id="previous" disabled aria-label="Previous script">←</button><select id="scene" disabled></select><button id="next" disabled aria-label="Next script">→</button></div></div>
-        <fieldset class="search-scope"><legend>Search scope</legend><div class="scope-options"><label><input type="radio" name="scope" value="script" checked /><span>This script</span></label><label><input type="radio" name="scope" value="corpus" /><span>All scripts</span></label></div></fieldset>
-        <fieldset class="search-scope"><legend>Script</legend><div class="scope-options"><label><input type="radio" name="edition" value="pc" checked /><span>PC</span></label><label><input type="radio" name="edition" value="ps3" /><span>PS3</span></label></div></fieldset>
+        <fieldset class="search-scope"><legend>Search scope</legend><div class="scope-options"><label><input type="radio" name="scope" value="script" checked /><span>Current script</span></label><label><input type="radio" name="scope" value="corpus" /><span>All scripts</span></label></div></fieldset>
         <div class="control"><label for="search" id="search-label">Search this script</label><input id="search" type="search" placeholder="English or 日本語" disabled /></div>
         <div class="result-count" id="edition-status" role="status" aria-live="polite">Loading scripts…</div>
         <div id="comparison-controls"></div>
